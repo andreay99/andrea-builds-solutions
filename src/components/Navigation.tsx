@@ -41,7 +41,7 @@ export const Navigation = () => {
         ))}
       </nav>
 
-      <a className="topbar-resume" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+      <a className="topbar-resume" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span aria-hidden> ↗</span></a>
     </header>
   );
 };

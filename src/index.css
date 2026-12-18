@@ -295,6 +295,9 @@ body::before {
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap;
 }
 .galaxy-tip { transition: opacity 0.2s; opacity: 0; }
+/* names that stay on: the prize-winning projects, so the first screen shows real work */
+.galaxy-name { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; white-space: nowrap;
+  font-size: 13.5px; font-weight: 500; line-height: 1.3; color: #ffe3bd; text-shadow: 0 0 6px #000, 0 0 14px #000; opacity: 0; transition: opacity 0.3s; }
 .galaxy-controls {
   position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
   display: flex; gap: 2px; padding: 4px; border-radius: 999px;
@@ -351,12 +354,16 @@ body::before {
 .r-in { opacity: 0; transform: translateY(18px); animation: rIn 0.8s cubic-bezier(0.22,1,0.36,1) forwards; animation-delay: calc(var(--open) * 0.55 + var(--d, 0ms)); }
 @keyframes rIn { to { opacity: 1; transform: none; } }
 
+/* a zero-height bar that sticks to the top of the sheet, so the close button stays put as the project scrolls.
+   (position: fixed can't do this here: the sheet's backdrop-filter makes it scroll along.) */
+.reveal-sheet:focus { outline: none; }
+.reveal-bar { position: sticky; top: 0; z-index: 2; height: 0; }
 .reveal-close {
-  position: fixed; top: 22px; right: 22px; z-index: 2; width: 42px; height: 42px; border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.16); background: rgba(14,16,22,0.6); color: #f4f5fa;
+  position: absolute; top: 22px; right: 22px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.16); background: rgba(14,16,22,0.88); color: #f4f5fa;
   display: grid; place-items: center; cursor: pointer; transition: background 0.2s, border-color 0.2s;
 }
-.reveal-close:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
+.reveal-close:hover { background: rgba(44,47,58,0.95); border-color: rgba(255,255,255,0.4); }
 .reveal-body { max-width: 760px; margin: 0 auto; padding: clamp(90px, 14vh, 150px) 28px 120px; }
 .reveal-kicker { font-size: 13px; color: rgba(240,240,245,0.5); margin-bottom: 18px; }
 .reveal-title { font-family: var(--font-serif) !important; font-weight: 400 !important; font-size: clamp(3.4rem, 10vw, 7rem) !important; line-height: 0.92 !important; letter-spacing: -0.02em !important; margin: 0; color: #f6f4ef; }
@@ -621,9 +628,12 @@ html[data-btn="bracket"] .roll-link { font-family: var(--font-body); font-size: 
 .topbar-resume { justify-self: end; color: rgba(240,240,245,0.6); transition: color 0.25s; }
 .topbar-resume:hover { color: #fff; }
 @media (max-width: 760px) {
-  .topbar { grid-template-columns: 1fr; justify-items: center; font-size: 13.5px; }
-  .topbar-mark, .topbar-resume { display: none; }
-  .topbar-link { padding: 8px 9px !important; }
+  /* five items share one row: the spacing shrinks with the screen so they still fit at 320px */
+  .topbar { --gap: clamp(5px, calc(5px + (100vw - 320px) * 0.05), 9px); display: flex; justify-content: center; gap: calc(var(--gap) - 5px); padding: 0 8px; font-size: 13.5px; }
+  .topbar-links { gap: calc(var(--gap) - 5px); }
+  .topbar-mark, .topbar-resume span { display: none; }
+  .topbar-link { padding: 8px var(--gap) !important; }
+  .topbar-resume { display: inline-flex; align-items: center; min-height: 44px; padding: 8px var(--gap) !important; color: var(--ink-label); }
 }
 
 /* the galaxy's Index button sits under the bar now, in the same bracket style */

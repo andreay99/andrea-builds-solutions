@@ -156,12 +156,16 @@ interface GalaxyProps {
 
 const ease = (cur: number, to: number, k: number) => cur + (to - cur) * k;
 
+/** prize-winning projects wear their names all the time; every other star shows its name on hover */
+const isNamed = (n: UNode) => n.group === 'projects' && !!n.prize;
+
 export const Galaxy = ({ groups, wheelZoom = false, centerLabel, height = '100%', centerY = 0.5, focusId, onOpen }: GalaxyProps) => {
   const navigate = useNavigate();
   const wrapRef = useRef<HTMLDivElement>(null);
   const starRef = useRef<HTMLCanvasElement>(null);
   const bhHostRef = useRef<HTMLDivElement>(null);
   const labelRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const nameRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const centerRef = useRef<HTMLDivElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
 
@@ -350,9 +354,24 @@ export const Galaxy = ({ groups, wheelZoom = false, centerLabel, height = '100%'
     const start = performance.now();
     let last = start;
 
+    // the named stars. ox/oy is where each name sits relative to its star; a is 0 when the name runs to
+    // the right of that point and 1 when it ends there (for a cluster near the right edge)
+    const allNames = placed.filter(isNamed).map(n => ({ n, ox: 0, oy: 0, a: 0, x: 0, y: 0, w: 0 }));
+    const cluster = placed.filter(n => n.group === 'projects');
+    const nameGap = window.matchMedia('(pointer: coarse)').matches ? 24 : 20;
+    let nameSide = 1, namesSet = false;
+    // a small screen only has room for the headline win; four names would bury the black hole
+    let names = allNames;
+    const pickNames = () => {
+      names = W < 640 ? allNames.filter(l => l.n.prize === 1) : allNames;
+      for (const l of allNames) { const el = nameRefs.current[l.n.id]; if (el && !names.includes(l)) el.style.opacity = '0'; }
+      namesSet = false;
+    };
+
     const resize = () => {
       W = wrap.clientWidth; H = wrap.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
       sc.width = W * dpr; sc.height = H * dpr; sc.style.width = W + 'px'; sc.style.height = H + 'px';
+      pickNames();
     };
     const ro = new ResizeObserver(resize); ro.observe(wrap); resize();
 
@@ -524,16 +543,51 @@ export const Galaxy = ({ groups, wheelZoom = false, centerLabel, height = '100%'
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
-      // HTML labels
+      // names of the prize-winning projects: a tidy column beside the cluster, like a star chart, each
+      // tied to its star by a fine line. In a column they can't land on top of each other as it turns.
+      if (names.length) {
+        const gc = groupCenters.projects, [gx] = proj(gc.x, 0, gc.z);
+        const edge = L.selected && W > 640 ? W - 390 : W;      // the open panel covers the right side
+        let lo = Infinity, hi = -Infinity, wide = 0;
+        for (const n of cluster) { lo = Math.min(lo, n.sx); hi = Math.max(hi, n.sx); }
+        for (const l of names) { l.w = nameRefs.current[l.n.id]?.offsetWidth ?? 0; wide = Math.max(wide, l.w); }
+        // clear of the cluster's own stars and of its "Projects" label
+        const right = Math.max(hi + 14, gx + 42), left = Math.min(lo - 14, gx - 42);
+        if (nameSide > 0 ? right + wide > edge - 10 : right + wide < edge - 40) nameSide = -nameSide;
+        const order = [...names].sort((p, q) => p.n.sy - q.n.sy);
+        const ys = order.map(l => l.n.sy);
+        for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + nameGap);
+        const lift = ys.reduce((s, y, i) => s + y - order[i].n.sy, 0) / ys.length;
+        order.forEach((l, i) => {
+          const k = namesSet ? 0.14 : 1;                        // glide when the order or side changes
+          l.ox = ease(l.ox, (nameSide > 0 ? right : left) - l.n.sx, k);
+          l.oy = ease(l.oy, ys[i] - lift - l.n.sy, k);
+          l.a = ease(l.a, nameSide > 0 ? 0 : 1, k);
+          const ax = l.n.sx + l.ox; l.y = l.n.sy + l.oy; l.x = ax - l.a * l.w;
+          const dim = focus && l.n.id !== focus && !rel?.has(l.n.id);
+          const dx = ax - l.n.sx, dy = l.y - l.n.sy, d = Math.hypot(dx, dy) || 1, s = Math.min(8, d / 2) / d;
+          ctx.strokeStyle = `rgba(255,217,160,${dim ? 0.08 : 0.34})`; ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.moveTo(l.n.sx + dx * s, l.n.sy + dy * s); ctx.lineTo(ax - (1 - 2 * l.a) * 5, l.y); ctx.stroke();
+          const el = nameRefs.current[l.n.id]; if (!el) return;
+          el.style.transform = `translate(${l.x}px, ${l.y}px) translate(0, -50%)`;
+          el.style.opacity = dim ? '0.3' : '1';
+        });
+        namesSet = true;
+      }
+
+      // HTML labels. A group label steps aside while a project name passes over it.
       Object.entries(groupCenters).forEach(([id, gc]) => {
         const el = labelRefs.current[id]; if (!el) return;
         const [lx, ly] = proj(gc.x, 0, gc.z);
         el.style.transform = `translate(${lx}px, ${ly - 18}px) translate(-50%, -100%)`;
-        el.style.opacity = focus ? '0.35' : '1';
+        const hw = el.offsetWidth / 2 + 4, top = ly - 18 - el.offsetHeight;
+        const covered = names.some(l => l.x < lx + hw && l.x + l.w > lx - hw && l.y + 10 > top && l.y - 10 < ly - 18);
+        el.style.opacity = covered ? '0' : focus ? '0.35' : '1';
       });
       if (centerRef.current) centerRef.current.style.transform = `translate(${ox}px, ${oy + shR * 1.9}px) translate(-50%, 0)`;
       if (tipRef.current) {
-        const tn = hov ? byId[hov] : sel ? byId[sel] : null;
+        const at = hov ? byId[hov] : sel ? byId[sel] : null;
+        const tn = at && !names.some(l => l.n === at) ? at : null;          // its name is already showing
         tipRef.current.style.opacity = tn ? '1' : '0';
         if (tn) tipRef.current.style.transform = `translate(${tn.sx + 12}px, ${tn.sy - 12}px) translate(0, -100%)`;
       }
@@ -551,6 +605,8 @@ export const Galaxy = ({ groups, wheelZoom = false, centerLabel, height = '100%'
       // a fingertip covers far more than a mouse pointer, so taps get a bigger target
       let best: Placed | null = null, bd = finger ? 32 * 32 : 18 * 18;
       for (const n of placed) { const d = (n.sx - x) ** 2 + (n.sy - y) ** 2; if (d < bd) { bd = d; best = n; } }
+      // a name is part of its star: pointing at the name counts, unless the pointer is right on another star
+      if (bd > 12 * 12) for (const l of names) if (x > l.x - 6 && x < l.x + l.w + 6 && Math.abs(y - l.y) <= nameGap / 2) return l.n;
       return best;
     };
     const rect = () => wrap.getBoundingClientRect();
@@ -653,6 +709,7 @@ export const Galaxy = ({ groups, wheelZoom = false, centerLabel, height = '100%'
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
+      if (document.querySelector('.reveal-root')) return;   // a project is open on top: its keys aren't ours
       if (e.key === 'Escape') { setSelected(null); setIndexOpen(false); }
       // press / anywhere to search, like the video
       if (e.key === '/' && !(e.target as HTMLElement).closest('input, textarea')) { e.preventDefault(); setSelected(null); setIndexOpen(true); setTimeout(() => searchRef.current?.focus(), 30); }
@@ -677,6 +734,9 @@ export const Galaxy = ({ groups, wheelZoom = false, centerLabel, height = '100%'
           <div className="galaxy-label-name">{g.label}</div>
           <div className="galaxy-label-count">{g.count} {g.count === 1 ? 'item' : 'items'}</div>
         </div>
+      ))}
+      {placed.filter(isNamed).map(n => (
+        <div key={n.id} ref={el => (nameRefs.current[n.id] = el)} className="galaxy-name" aria-hidden>{n.label}</div>
       ))}
       {centerLabel && <div ref={centerRef} className="galaxy-center">{centerLabel}</div>}
       <div ref={tipRef} className="galaxy-tip">{tipNode?.label}</div>

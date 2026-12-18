@@ -59,7 +59,7 @@ export const WorkIndex = ({ onOpen }: { onOpen: (p: Project, at: { x: number; y:
       <ol className="windex-list" onMouseLeave={() => setHover(null)}>
         {PROJECTS.map((proj, i) => proj.award?.tier === 1 ? null : (
           <li key={proj.slug} className={hover === i ? 'on' : undefined}>
-            <button onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}
+            <button onMouseEnter={() => setHover(i)} onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setHover(i); }} onBlur={() => setHover(null)}
               onClick={e => onOpen(proj, { x: e.clientX || window.innerWidth / 2, y: e.clientY || window.innerHeight / 2 })}>
               <span className="windex-num">{String(i + 1).padStart(2, '0')}</span>
               <span className="windex-title">{proj.title}{proj.award && <small className="windex-prize"><b>{proj.award.tag ?? 'Winner'}</b> {proj.award.title}</small>}</span>

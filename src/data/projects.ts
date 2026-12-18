@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
     title: 'CUDA Flash Attention',
     kicker: 'Independent, Apr 2026 – now',
     oneLiner: 'Flash Attention forward and backward, written by hand in CUDA C++.',
-    description: 'I implemented Flash Attention (Dao et al. 2022) forward and backward passes from scratch in raw CUDA C++: online softmax, tiled GEMM, and gradient recomputation from saved statistics, without ever materializing the full N×N attention matrix. Along the way I contributed a PyTorch CUDA backend API migration to Hugging Face Transformers (PR #45856).',
+    description: 'I implemented Flash Attention (Dao et al. 2022) forward and backward passes from scratch in raw CUDA C++: online softmax, tiled GEMM, and gradient recomputation from saved statistics, without ever materializing the full N×N attention matrix.',
     highlight: 'Every gradient (dQ, dK, dV) matches both a CPU reference and PyTorch autograd to within 4e-7.',
     metrics: [
       { val: '22.9×', label: 'softmax speedup, 4.8 → 110 GB/s' },
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
     thumb: { src: '/work/osehs-dashboard.jpg', alt: 'OSEHS simulation dashboard: the swarm in 3D beside plots of swarm health, power, battery and orbital drift' },
     media: [
       { src: '/work/osehs-sim.mp4', poster: '/work/osehs-dashboard.jpg', video: true, alt: 'Recording of the OSEHS simulation running',
-        caption: 'A recording of the simulation. Left: the swarm in 3D around the Sun. Right: swarm health, total power, average battery and orbital drift as the days go by.' },
+        caption: 'A recording of the simulation, running with 12 satellites. Left: the swarm in 3D around the Sun. Right: swarm health, total power, average battery and orbital drift as the days go by.' },
     ],
     github: 'https://github.com/andreay99/OSEHS-simulation',
   },

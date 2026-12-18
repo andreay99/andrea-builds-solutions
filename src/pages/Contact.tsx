@@ -74,7 +74,7 @@ const Contact = () => {
 
       <header className="sky-head">
         <h1 className="contact-statement">Contact</h1>
-        <p className="contact-status">I’m open to full-time roles, research and interesting projects. Email is the fastest way to reach me. I’m in New Jersey, where it’s {time}.</p>
+        <p className="contact-status">I’m looking for internships now and full-time roles after I graduate in May 2028. I’m also open to research and interesting projects. Email is the fastest way to reach me. I’m in New Jersey, where it’s {time}.</p>
 
         <div className="contact-email">
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

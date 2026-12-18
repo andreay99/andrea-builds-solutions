@@ -31,18 +31,34 @@ export const ProjectReveal = ({ project, origin, onClose, onNext }: Props) => {
     return () => { window.removeEventListener('keydown', k); document.body.style.overflow = prev; };
   });
 
-  // switching to the next project: start at the top again
-  useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); }, [project.slug]);
+  // the page underneath can't be reached while a project is open; closing hands focus back to whatever opened it
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const page = document.getElementById('root');
+    if (page) page.inert = true;
+    return () => {
+      if (page) page.inert = false;
+      if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true });
+    };
+  }, []);
+
+  // on open, and when switching to the next project: start at the top, with the keyboard inside the project
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+    scrollRef.current?.focus({ preventScroll: true });
+  }, [project.slug]);
 
   const idx = PROJECTS.findIndex(p => p.slug === project.slug);
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
   const style = { '--ox': `${origin.x}px`, '--oy': `${origin.y}px`, '--open': `${OPEN_MS}ms`, '--close': `${CLOSE_MS}ms` } as React.CSSProperties;
 
   return createPortal(
-    <div className={`reveal-root${closing ? ' closing' : ''}`} style={style} role="dialog" aria-modal="true" aria-label={project.title}>
+    <div className={`reveal-root${closing ? ' closing' : ''}`} style={style}>
       <div className="reveal-flash" />
-      <div className="reveal-sheet" ref={scrollRef}>
-        <button className="reveal-close" onClick={close} aria-label="Back to the universe"><X size={18} /></button>
+      <div className="reveal-sheet" ref={scrollRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={project.title}>
+        <div className="reveal-bar">
+          <button className="reveal-close" onClick={close} aria-label="Close project"><X size={18} /></button>
+        </div>
 
         <article key={project.slug} className="reveal-body">
           {project.award && (
