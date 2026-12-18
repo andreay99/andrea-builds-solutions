@@ -19,7 +19,7 @@ const LOG: Entry[] = [
   {
     year: '2025', period: 'Sept 2025 – Aug 2026',
     title: 'Undergraduate Researcher',
-    org: 'NJIT Center for Solar-Terrestrial Research · NASA MIRO',
+    org: 'NJIT Center for Solar-Terrestrial Research, NASA MIRO',
     summary: 'I trained multimodal transformers on decades of NASA SDO and SOHO observations to forecast solar eruptions.',
     notes: [
       'Systematic experiment tracking that improved eruption forecast accuracy by 20%.',
@@ -27,12 +27,12 @@ const LOG: Entry[] = [
       'ParaView visualizations of 3D field structures and flare dynamics for analysis and research talks.',
     ],
     numbers: [{ val: '+20%', label: 'forecast accuracy' }],
-    stack: 'Python · PyTorch · ParaView',
+    stack: 'Python, PyTorch, ParaView',
   },
   {
     year: '2025', period: 'Jul 2025 – Dec 2025',
     title: 'Training Lead',
-    org: 'Apple · Edison, NJ',
+    org: 'Apple, Edison, NJ',
     summary: 'I designed and ran the hands-on troubleshooting curriculum for new technicians.',
     notes: [
       'Fewer launch-day escalations, faster tool adoption, and launch sales up 15%.',
@@ -43,29 +43,29 @@ const LOG: Entry[] = [
   {
     year: '2024', period: 'Aug 2024 – Mar 2026',
     title: 'Technical Specialist',
-    org: 'Apple · Edison, NJ',
+    org: 'Apple, Edison, NJ',
     summary: 'I worked escalated macOS and iOS issues with Cupertino engineering, using Xcode debugging tools and log analysis.',
     notes: [
       'Cut resolution time on critical escalated tickets.',
       'Ranked in the top 5% of technicians for quality and efficiency.',
     ],
     numbers: [{ val: 'Top 5%', label: 'quality & efficiency' }],
-    stack: 'Xcode · macOS · iOS',
+    stack: 'Xcode, macOS, iOS',
   },
 ];
 
 const LAUNCHES: { event: string; place: string; project: string; slug: string; note: string; award?: string; major?: boolean }[] = [
   { event: 'HackPrinceton Fall 2026', place: 'Princeton, NJ', project: 'Tellavision', slug: 'tellavision',
     note: 'Backend and data engineer: TimescaleDB time-series answers, the parent Insights queries and the dashboard foundation.',
-    award: 'Won Best Education Hack · one of the top tracks, 1,000+ students', major: true },
+    award: 'Won Best Education Hack, one of the top tracks (1,000+ students)', major: true },
   { event: 'HackPrinceton Spring 2026', place: 'Princeton, NJ', project: 'ROM-COM', slug: 'rom-com',
     note: 'Gesture classifier, feature extractor and FMA-UE scoring engine for webcam-only stroke rehab, with a 4-person team.',
     award: 'AI & Tech for Clinical Trials (Regeneron)' },
   { event: 'NASA ORBIT Challenge', place: 'Houston, TX', project: 'OSEHS Digital Twin', slug: 'osehs',
     note: 'A 20-satellite swarm with decentralized consensus. I modeled the swarm communication; we pitched at NASA Johnson Space Center.',
-    award: 'Space Track finalist · $15,000 prize' },
+    award: 'Space Track finalist, $15,000 prize' },
   { event: 'HackPrinceton 2025', place: 'Princeton, NJ', project: 'Recall', slug: 'recall',
-    note: 'Face recognition memory aid on a Raspberry Pi.', award: 'Best Use of Grok (xAI) · Best Use of Arm (MLH)' },
+    note: 'Face recognition memory aid on a Raspberry Pi.', award: 'Best Use of Grok (xAI) and Best Use of Arm (MLH)' },
   { event: 'HackHarvard 2025', place: 'Cambridge, MA', project: 'OffScript', slug: 'offscript',
     note: 'Led a team of three to ship an AI interview simulator in 36 hours.' },
 ];
@@ -92,20 +92,29 @@ const Experience = () => {
   useLayoutEffect(() => {
     const build = () => {
       const box = logRef.current; if (!box) return;
-      const b = box.getBoundingClientRect();
-      const pts = [...box.querySelectorAll<HTMLElement>('[data-node]')].map(n => {
-        const r = n.getBoundingClientRect();
-        return { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top };
+      // offset sizes, not getBoundingClientRect: the page is still scaling in when this first runs
+      const w = box.offsetWidth, h = box.offsetHeight;
+      // each stop: where the marker sits, and where that role's text ends
+      const stops = [...box.querySelectorAll<HTMLElement>('[data-entry]')].map(entry => {
+        const n = entry.querySelector<HTMLElement>('[data-node]')!;
+        return {
+          x: entry.offsetLeft + n.offsetLeft + n.offsetWidth / 2,
+          y: entry.offsetTop + n.offsetTop + n.offsetHeight / 2,
+          end: entry.offsetTop + entry.offsetHeight,
+        };
       });
-      if (pts.length < 2) return;
-      const start = { x: pts[0].x, y: 0 }, end = { x: pts[pts.length - 1].x, y: b.height };
-      const all = [start, ...pts, end];
-      let d = `M ${all[0].x} ${all[0].y}`;
-      for (let i = 1; i < all.length; i++) {
-        const p0 = all[i - 1], p1 = all[i], my = (p1.y - p0.y) * 0.55;
-        d += ` C ${p0.x} ${p0.y + my}, ${p1.x} ${p1.y - my}, ${p1.x} ${p1.y}`;
-      }
-      setPath({ d, w: b.width, h: b.height });
+      if (stops.length < 2) return;
+      // run straight down beside a role; only cross the page in the empty gap before the next one
+      let d = `M ${stops[0].x} 0`;
+      stops.forEach((s, i) => {
+        d += ` L ${s.x} ${s.y}`;
+        const next = stops[i + 1];
+        if (!next) return;
+        const from = s.end + 12, to = next.y - 28, my = (to - from) * 0.6;
+        d += ` L ${s.x} ${from} C ${s.x} ${from + my}, ${next.x} ${to - my}, ${next.x} ${to}`;
+      });
+      d += ` L ${stops[stops.length - 1].x} ${h}`;
+      setPath({ d, w, h });
     };
     build();
     const ro = new ResizeObserver(build);
@@ -120,9 +129,12 @@ const Experience = () => {
     const onScroll = () => {
       const el = logRef.current, pe = pathRef.current; if (!el || !pe || !len) return;
       const r = el.getBoundingClientRect(), mid = window.innerHeight * 0.55;
-      const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
-      setProgress(p);
-      const pt = pe.getPointAtLength(p * len);
+      // the path only ever heads down, so search for the point level with the reading line
+      const y = Math.max(0, Math.min(r.height, mid - r.top));
+      let lo = 0, hi = len;
+      for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; if (pe.getPointAtLength(m).y < y) lo = m; else hi = m; }
+      setProgress(hi / len);
+      const pt = pe.getPointAtLength(hi);
       setSat({ x: pt.x, y: pt.y });
       let idx = 0;
       el.querySelectorAll<HTMLElement>('[data-entry]').forEach((it, i) => { if (it.getBoundingClientRect().top < mid) idx = i; });
@@ -160,7 +172,7 @@ const Experience = () => {
             <span className="orbit-year" aria-hidden>{e.year}</span>
             <span className="orbit-node" data-node />
             <Reveal>
-              <p className="log-meta">{String(i + 1).padStart(2, '0')} · {e.period}</p>
+              <p className="log-meta">{e.period}</p>
               <h2 className="log-title">{e.title}</h2>
               <p className="orbit-org">{e.org}</p>
               <p className="log-summary">{e.summary}</p>
@@ -182,7 +194,7 @@ const Experience = () => {
         {LAUNCHES.filter(l => l.major).map(l => (
           <Reveal key={l.event}>
             <button className="launch major" onClick={e => launch(l.slug, e)}>
-              <span className="launch-num">Winner · {l.place}</span>
+              <span className="launch-num">{l.place}</span>
               <span className="launch-event">{l.event}</span>
               <span className="launch-award">{l.award}</span>
               <span className="launch-note"><b>{l.project}.</b> {l.note}</span>
@@ -194,7 +206,7 @@ const Experience = () => {
           {LAUNCHES.filter(l => !l.major).map((l, i) => (
             <Reveal key={l.event} delay={(i % 2) * 120}>
               <button className="launch" onClick={e => launch(l.slug, e)}>
-                <span className="launch-num">{String(i + 1).padStart(2, '0')} · {l.place}</span>
+                <span className="launch-num">{l.place}</span>
                 <span className="launch-event">{l.event}</span>
                 {l.award && <span className="launch-award">{l.award}</span>}
                 <span className="launch-note"><b>{l.project}.</b> {l.note}</span>
@@ -212,8 +224,9 @@ const Experience = () => {
           {SCHOOL.map(s => (
             <Reveal key={s.title}>
               <div>
-                <p className="log-meta">{s.when} · {s.org}</p>
+                <p className="log-meta">{s.when}</p>
                 <h3 className="log-title" style={{ fontSize: 'clamp(1.6rem,3vw,2.1rem)' }}>{s.title}</h3>
+                <p className="orbit-org">{s.org}</p>
                 <p className="log-summary" style={{ fontSize: 15 }}>{s.note}</p>
               </div>
             </Reveal>
@@ -226,8 +239,9 @@ const Experience = () => {
         <Reveal><h2 className="section-title">Outside engineering</h2></Reveal>
         <Reveal>
           <div className="log-outside">
-            <p className="log-meta">Jul 2026 – now · TikTok</p>
+            <p className="log-meta">Jul 2026 – now</p>
             <h3 className="log-title" style={{ fontSize: 'clamp(1.6rem,3vw,2.1rem)' }}>Content Creator &amp; Talent Recruiter</h3>
+            <p className="orbit-org">TikTok</p>
             <p className="log-summary" style={{ fontSize: 15 }}>
               I make content and host live streams on TikTok, and I recruit new creators for the agency I work under.
             </p>

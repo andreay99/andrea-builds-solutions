@@ -692,8 +692,8 @@ export const Galaxy = ({ groups, wheelZoom = false, centerLabel, height = '100%'
         )}
       </div>
       <p className="galaxy-hint">
-        <span className="hint-mouse">Drag to orbit · tap a star</span>
-        <span className="hint-touch">Swipe to orbit · pinch to zoom</span>
+        <span className="hint-mouse">Drag to orbit, tap a star</span>
+        <span className="hint-touch">Swipe to orbit, pinch to zoom</span>
       </p>
 
       <button className="galaxy-index-btn" onPointerDown={e => e.stopPropagation()}

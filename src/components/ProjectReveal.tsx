@@ -88,7 +88,7 @@ export const ProjectReveal = ({ project, origin, onClose, onNext }: Props) => {
           </div>
 
           <p className="reveal-stack r-in" style={{ '--d': '380ms' } as React.CSSProperties}>
-            <span>Built with</span> {project.stack.join(' · ')}
+            <span>Built with</span> {project.stack.join(', ')}
           </p>
 
           <div className="reveal-links r-in" style={{ '--d': '420ms' } as React.CSSProperties}>

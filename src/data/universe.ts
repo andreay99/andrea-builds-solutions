@@ -31,7 +31,7 @@ const skill = (id: string, label: string): UNode => ({ id: `s-${id}`, group: 'sk
 
 export const NODES: UNode[] = [
   // ── Projects
-  { id: 'p-tella', group: 'projects', label: 'Tellavision', sub: 'Best Education Hack · HackPrinceton Fall 2026', prize: 1,
+  { id: 'p-tella', group: 'projects', label: 'Tellavision', sub: 'Best Education Hack, HackPrinceton Fall 2026', prize: 1,
     desc: 'Dora pauses to ask the child a question, listens to the answer, and tells parents what their child is learning. I built the TimescaleDB data layer, the time_bucket() insights and the parent dashboard.',
     tags: ['TypeScript', 'Next.js', 'PostgreSQL', 'TimescaleDB'], route: '/projects/tellavision',
     links: ['s-typescript', 's-nextjs', 's-react', 's-postgres', 'h-hpf26'],
@@ -62,14 +62,14 @@ export const NODES: UNode[] = [
     links: ['s-cuda', 's-cpp', 's-pytorch', 'w-flash'] },
 
   // ── Experience
-  { id: 'x-nasa', group: 'experience', label: 'Undergraduate Researcher', sub: 'NJIT CSTR · NASA MIRO · Sept 2025 – Aug 2026',
+  { id: 'x-nasa', group: 'experience', label: 'Undergraduate Researcher', sub: 'NJIT CSTR, NASA MIRO, Sept 2025 – Aug 2026',
     desc: 'Trained multimodal transformers on decades of NASA SDO and SOHO data to forecast solar eruptions.',
     tags: ['Python', 'PyTorch', 'ParaView'], route: '/experience',
     links: ['r-solar', 'r-pinn', 'r-paraview', 's-python', 's-pytorch', 'e-njit'] },
-  { id: 'x-apple-ts', group: 'experience', label: 'Technical Specialist', sub: 'Apple · Aug 2024 – Mar 2026',
+  { id: 'x-apple-ts', group: 'experience', label: 'Technical Specialist', sub: 'Apple, Aug 2024 – Mar 2026',
     desc: 'Worked with Cupertino engineering on escalated macOS and iOS issues using Xcode debugging and log analysis. Top 5% of technicians for quality and efficiency.',
     tags: ['Xcode', 'macOS', 'iOS'], route: '/experience', links: ['x-apple-tl'] },
-  { id: 'x-apple-tl', group: 'experience', label: 'Training Lead', sub: 'Apple · Jul 2025 – Dec 2025',
+  { id: 'x-apple-tl', group: 'experience', label: 'Training Lead', sub: 'Apple, Jul 2025 – Dec 2025',
     desc: 'Built a hands-on troubleshooting curriculum and trained 30+ technicians per cycle. Launch sales up 15%.',
     tags: ['Leadership', 'Training'], route: '/experience' },
 
@@ -85,27 +85,27 @@ export const NODES: UNode[] = [
     tags: ['ParaView'] },
 
   // ── Hackathons
-  { id: 'h-hpf26', group: 'hackathons', label: 'HackPrinceton Fall 2026', sub: 'Won Best Education Hack · 1,000+ students', prize: 1,
+  { id: 'h-hpf26', group: 'hackathons', label: 'HackPrinceton Fall 2026', sub: 'Won Best Education Hack (1,000+ students)', prize: 1,
     desc: 'Backend and data engineer: the time-series data layer, the parent insights and the dashboard foundation.', links: ['p-tella'] },
-  { id: 'h-hp25', group: 'hackathons', label: 'HackPrinceton 2025', prize: 2, sub: 'Best Use of Grok (xAI) · Best Use of Arm (MLH)',
+  { id: 'h-hp25', group: 'hackathons', label: 'HackPrinceton 2025', prize: 2, sub: 'Best Use of Grok (xAI) and Best Use of Arm (MLH)',
     desc: 'Two category wins with Recall.', links: ['p-recall'] },
   { id: 'h-hp26', group: 'hackathons', label: 'HackPrinceton Spring 2026', prize: 2, sub: 'AI & Tech for Clinical Trials (Regeneron)',
     desc: 'Won the Regeneron clinical trials prize with ROM-COM. I built the gesture classifier, feature extractor and FMA-UE scoring engine.', links: ['p-romcom'] },
   { id: 'h-hh25', group: 'hackathons', label: 'HackHarvard 2025', sub: 'OffScript',
     desc: 'Led a team of 3 engineers to ship a full-stack AI interview simulator in 36 hours.', links: ['p-offscript'] },
-  { id: 'h-orbit', group: 'hackathons', label: 'NASA ORBIT Challenge', sub: 'Space Track finalist · $15,000 prize', prize: 2,
+  { id: 'h-orbit', group: 'hackathons', label: 'NASA ORBIT Challenge', sub: 'Space Track finalist, $15,000 prize', prize: 2,
     desc: 'One of 10 Space Track finalists from hundreds of university entries. Team Star Maker pitched at NASA Johnson Space Center in Houston; I modeled the swarm communication.', links: ['p-osehs'] },
 
   // ── Writing
-  { id: 'w-flash', group: 'writing', label: "Flash Attention's backward pass in raw CUDA", sub: 'Medium · 8 min read',
+  { id: 'w-flash', group: 'writing', label: "Flash Attention's backward pass in raw CUDA", sub: 'Medium, 8 min read',
     desc: 'What I learned writing tiled recomputation and online softmax statistics by hand.',
     links: ['p-cuda', 's-cuda'],
     href: 'https://medium.com/@ay387/implementing-flash-attentions-backward-pass-in-raw-cuda-what-i-learned-34514b7c8b5f', hrefLabel: 'Read on Medium' },
 
   // ── Education
-  { id: 'e-njit', group: 'education', label: 'B.S. Computer Science', sub: 'NJIT · Expected May 2028',
+  { id: 'e-njit', group: 'education', label: 'B.S. Computer Science', sub: 'NJIT, Expected May 2028',
     desc: 'Data Structures, Algorithms, Database Systems, Computer Architecture, Linear Algebra, Discrete Math.' },
-  { id: 'e-quantum', group: 'education', label: 'Quantum Computing Club', sub: 'ACMI · Jan 2026',
+  { id: 'e-quantum', group: 'education', label: 'Quantum Computing Club', sub: 'ACMI, Jan 2026',
     desc: "Implemented Deutsch's and Deutsch-Jozsa algorithms in Qiskit.", links: ['s-python', 'e-njit'] },
 
   // ── Skills

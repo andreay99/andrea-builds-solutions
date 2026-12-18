@@ -6,12 +6,9 @@ Live at [andreasoto.dev](https://andreasoto.dev).
 
 ## What's in here
 
-- `src/components/Galaxy.tsx`: the home page. A Canvas 2D star map with a WebGL black hole in the middle. The black hole is a raymarched Schwarzschild lens with a blackbody accretion disk and Doppler beaming.
-- `src/components/*Sim.tsx`: the interactive figures inside the project pages:
-  - the satellite swarm for OSEHS
-  - HBM traffic for Flash Attention
-  - the embedding space for Recall
-  - `time_bucket()` for Tellavision
+- `src/components/Galaxy.tsx`: the home page. A Canvas 2D star map with a WebGL black hole in the middle. The black hole is a raymarched Schwarzschild lens with a blackbody accretion disk and Doppler beaming. If WebGL is off, it falls back to pre-rendered frames of the same shader.
+- `src/components/ProjectReveal.tsx`: the project pages, with real screenshots, photos and recordings where I have them.
+- `src/components/CudaChart.tsx`: HBM traffic for standard attention and my Flash Attention kernel, measured on an NVIDIA T4.
 - `src/components/ArchDiagram.tsx` and `src/data/architectures.ts`: the architecture diagrams, drawn as metro maps from plain data.
 - `src/data/`: all the content (projects, the galaxy graph and the diagrams), kept apart from the layout.
 

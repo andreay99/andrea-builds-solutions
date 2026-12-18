@@ -22,7 +22,7 @@ export const SiteFooter = () => {
       </div>
       <div className="foot-base">
         <span>© {new Date().getFullYear()} Andrea Yanez Soto</span>
-        <span>New Jersey · {time}</span>
+        <span>New Jersey, {time}</span>
         <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top ↑</button>
       </div>
     </footer>

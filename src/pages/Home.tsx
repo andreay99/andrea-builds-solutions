@@ -15,7 +15,7 @@ const TOOLS = [
   { group: 'Infra',         items: 'Docker, GitHub Actions, AWS, Azure, Vercel' },
 ];
 
-const PRIZES = PROJECTS.reduce((n, p) => n + (p.award ? p.award.title.split(' · ').filter(t => !t.startsWith('$')).length : 0), 0);
+const PRIZES = PROJECTS.reduce((n, p) => n + (p.award ? p.award.count ?? 1 : 0), 0);
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const say = (n: number) => WORDS[n] ?? String(n);
 
@@ -78,7 +78,7 @@ const Home = () => {
 
         {/* Tools */}
         <section style={{ padding: '40px 0 110px' }}>
-          <div style={{ maxWidth: 1000, margin: '0 auto', padding: '0 28px' }}>
+          <div className="home-wrap">
             <Reveal>
               <h2 className="section-title" style={{ marginBottom: 36 }}>Tools I use</h2>
               <div className="tools-list">
