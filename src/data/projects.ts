@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
     kicker: 'Independent, Apr 2026 – now',
     oneLiner: 'Flash Attention forward and backward, written by hand in CUDA C++.',
     description: 'I implemented Flash Attention (Dao et al. 2022) forward and backward passes from scratch in raw CUDA C++: online softmax, tiled GEMM, and gradient recomputation from saved statistics, without ever materializing the full N×N attention matrix. It saves memory, not time: it is still slower than my standard attention kernel at every length I tested.',
-    highlight: 'Every gradient (dQ, dK, dV) matches both a CPU reference and PyTorch autograd to within 4e-7.',
+    highlight: 'Every gradient (dQ, dK, dV) matches a CPU reference to within 4e-7.',
     metrics: [
       { val: '22.9×', label: 'softmax speedup, 4.8 → 110 GB/s' },
       { val: '0 MB', label: 'of N×N matrices stored, vs 128 MB for standard attention at seq_len 4096' },

@@ -123,7 +123,7 @@ export const CUDA: ArchSpec = {
     { id: 'out', x: 640, y: 185, label: 'Write O, m, l', sub: 'back to HBM', kind: 'data' },
     { id: 'rec', x: 495, y: 290, label: 'Rebuild P', sub: 'from m and l' },
     { id: 'grad', x: 350, y: 290, label: 'dQ, dK, dV', sub: 'nothing N×N stored' },
-    { id: 'ok', x: 205, y: 290, label: 'Checked', sub: 'vs PyTorch, < 4e-7', kind: 'ext' },
+    { id: 'ok', x: 205, y: 290, label: 'Checked', sub: 'vs CPU, < 4e-7', kind: 'ext' },
   ],
   edges: [
     { from: 'hbm', to: 'load', hot: true },

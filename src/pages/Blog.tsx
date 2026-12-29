@@ -6,7 +6,7 @@ const POSTS = [
   {
     title: "Implementing Flash Attention's backward pass in raw CUDA",
     sub: 'what I learned',
-    excerpt: 'Writing a memory-efficient backward pass for Flash Attention from scratch in CUDA C++: tiled recomputation, online softmax statistics, and checking every gradient against PyTorch.',
+    excerpt: 'Writing a memory-efficient backward pass for Flash Attention from scratch in CUDA C++: tiled recomputation, online softmax statistics, and checking every gradient against a CPU reference.',
     date: 'May 2026',
     read: '8 min read',
     tags: 'CUDA, Flash Attention, GPU programming',
