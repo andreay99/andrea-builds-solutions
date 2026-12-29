@@ -670,29 +670,13 @@ html[data-btn="bracket"] .roll-link { font-family: var(--font-body); font-size: 
   background: #05070f; opacity: 0; transition: opacity 0.35s; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 .windex-card-art.on { opacity: 1; }
 .windex-card-art img, .windex-feature-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.thumb-chart { width: 100%; height: 100%; display: grid; place-items: center; background: #0b0c10; padding: 3% 3% 1%; }
-.thumb-chart svg { width: 100%; height: 100%; }
 
 /* ── Real media on project pages ── */
 .reveal-media { margin: 44px 0 0; }
 .reveal-media img, .reveal-media video { display: block; width: auto; max-width: 100%; max-height: 72vh; height: auto; border-radius: 3px; background: #0b0c10; }
 .reveal-media video { width: 100%; }
 .reveal-media figcaption { margin-top: 12px; max-width: 620px; font-size: 14px; line-height: 1.6; color: rgba(240,240,245,0.6); }
-.reveal-chart svg { width: 100%; height: auto; display: block; }
 
-/* measured CUDA chart: gray for the baseline, the accent only on the small bars that matter */
-.cuda-chart .cc-grid { stroke: rgba(255,255,255,0.08); stroke-width: 1; }
-.cuda-chart .cc-tick { font-family: var(--font-mono); font-size: 12px; fill: var(--ink-label); }
-.cuda-chart .cc-base { fill: rgba(240,240,245,0.22); }
-.cuda-chart .cc-flash { fill: #ffd9a0; }
-.cuda-chart .cc-val { font-family: var(--font-mono); font-size: 12px; fill: rgba(240,240,245,0.7); }
-.cuda-chart .cc-val.flash, .cuda-chart .cc-label.flash { fill: #ffd9a0; }
-.cuda-chart .cc-x { font-size: 12.5px; fill: rgba(240,240,245,0.55); }
-.cuda-chart .cc-label { font-size: 14px; fill: rgba(240,240,245,0.8); }
-.cuda-chart .cc-title { font-size: 15px; fill: rgba(240,240,245,0.85); }
-.cuda-chart.compact .cc-tick, .cuda-chart.compact .cc-val { font-size: 13px; }
-.cuda-chart.compact .cc-label { font-size: 15px; }
-.cuda-chart.compact .cc-title { font-size: 14px; fill: rgba(240,240,245,0.7); }
 .windex-card-foot span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 14px; }
 .windex-card-foot span:last-child { flex: none; }
 .windex-card::before { content: ''; display: block; aspect-ratio: 16 / 10; }

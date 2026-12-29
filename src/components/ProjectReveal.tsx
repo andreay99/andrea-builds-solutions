@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ArrowUpRight, ArrowRight } from 'lucide-react';
-import { CudaChart } from '@/components/CudaChart';
 import { ArchDiagram } from '@/components/ArchDiagram';
 import { OrbitButton, RollLink } from '@/components/OrbitButton';
 import { PROJECTS, type Project } from '@/data/projects';
@@ -92,14 +91,6 @@ export const ProjectReveal = ({ project, origin, onClose, onNext }: Props) => {
                 <figcaption>{m.caption}</figcaption>
               </figure>
             ))}
-            {project.chart && (
-              <figure className="reveal-media reveal-chart">
-                <CudaChart />
-                <figcaption>
-                  HBM traffic per forward pass, measured on an NVIDIA T4. Standard attention writes the full N×N score matrix to memory; my kernel never does, so its traffic grows with N instead of N². It is still slower on the clock at these sizes, because the inner loops aren’t tiled yet. That is the next step.
-                </figcaption>
-              </figure>
-            )}
             {project.diagram && <ArchDiagram spec={project.diagram} />}
           </div>
 

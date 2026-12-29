@@ -18,8 +18,6 @@ export interface Project {
   thumb?: { src: string; alt: string; position?: string };
   /** real screenshots, photos or recordings shown on the project page */
   media?: { src: string; alt: string; caption: string; video?: boolean; poster?: string }[];
-  /** show the measured CUDA chart on the project page */
-  chart?: boolean;
   github?: string;
   live?: string;
   liveLabel?: string;
@@ -55,14 +53,14 @@ export const PROJECTS: Project[] = [
     kicker: 'HackPrinceton, Nov 2025',
     award: { title: 'Best Use of Grok (xAI) and Best Use of Arm (MLH)', detail: 'HackPrinceton 2025, two sponsor prizes', tier: 2, count: 2 },
     oneLiner: 'A memory aid that recognizes the people you meet.',
-    description: 'An edge-deployable face recognition pipeline on a Raspberry Pi. Threshold-tuned embedding matching plus data augmentation keep false positives rare, and the streaming endpoints ship with full OpenAPI documentation and unit tests. When it recognizes someone, it tells you who they are and where you met.',
+    description: 'An edge-deployable face recognition pipeline on a Raspberry Pi. The face_recognition library turns each face into a 128-number embedding, and a match is the closest enrolled face, but only if its distance is under 0.45. That strict cutoff plus data augmentation keep false positives rare, and the streaming endpoints ship with full OpenAPI documentation and unit tests. When it recognizes someone, it tells you who they are and where you met.',
     highlight: 'Won two categories at HackPrinceton 2025.',
     metrics: [
       { val: '94%', label: 'precision' },
       { val: '<200ms', label: 'inference on a Raspberry Pi' },
       { val: '<2%', label: 'false positives' },
     ],
-    stack: ['Python', 'OpenCV', 'DeepFace', 'MongoDB', 'Grok', 'ElevenLabs'],
+    stack: ['Python', 'OpenCV', 'face_recognition', 'MongoDB', 'Grok', 'ElevenLabs'],
     thumb: { src: '/work/recall-device.jpg', alt: 'The Recall prototype: a Raspberry Pi and camera mounted on a cap with a battery pack', position: 'center 40%' },
     media: [
       { src: '/work/recall-device.jpg', alt: 'A Raspberry Pi, camera and battery pack mounted on a baseball cap', caption: 'The prototype we demoed: a Raspberry Pi and camera on a cap, running off a battery pack.' },
@@ -77,15 +75,14 @@ export const PROJECTS: Project[] = [
     title: 'CUDA Flash Attention',
     kicker: 'Independent, Apr 2026 – now',
     oneLiner: 'Flash Attention forward and backward, written by hand in CUDA C++.',
-    description: 'I implemented Flash Attention (Dao et al. 2022) forward and backward passes from scratch in raw CUDA C++: online softmax, tiled GEMM, and gradient recomputation from saved statistics, without ever materializing the full N×N attention matrix.',
+    description: 'I implemented Flash Attention (Dao et al. 2022) forward and backward passes from scratch in raw CUDA C++: online softmax, tiled GEMM, and gradient recomputation from saved statistics, without ever materializing the full N×N attention matrix. It saves memory, not time: it is still slower than my standard attention kernel at every length I tested.',
     highlight: 'Every gradient (dQ, dK, dV) matches both a CPU reference and PyTorch autograd to within 4e-7.',
     metrics: [
       { val: '22.9×', label: 'softmax speedup, 4.8 → 110 GB/s' },
-      { val: '86×', label: 'less HBM traffic at seq_len 4096' },
+      { val: '0 MB', label: 'of N×N matrices stored, vs 128 MB for standard attention at seq_len 4096' },
       { val: '<4e-7', label: 'max gradient error' },
     ],
     stack: ['CUDA', 'C++', 'Python', 'PyTorch', 'NVIDIA T4'],
-    chart: true,
     diagram: CUDA,
     github: 'https://github.com/andreay99/cuda-flash-attention',
     live: 'https://medium.com/@ay387/implementing-flash-attentions-backward-pass-in-raw-cuda-what-i-learned-34514b7c8b5f',

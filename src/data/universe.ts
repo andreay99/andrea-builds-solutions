@@ -38,7 +38,7 @@ export const NODES: UNode[] = [
     href: 'https://github.com/luljaj/HackPrincetonFall26', hrefLabel: 'GitHub' },
   { id: 'p-recall', group: 'projects', label: 'Recall', sub: 'Face recognition memory aid', prize: 2,
     desc: 'Edge-deployable face recognition on Raspberry Pi with <200ms inference, 94% precision and <2% false positives. Streaming endpoints with OpenAPI docs and unit tests.',
-    tags: ['Python', 'OpenCV', 'DeepFace', 'MongoDB'], route: '/projects/recall',
+    tags: ['Python', 'OpenCV', 'face_recognition', 'MongoDB'], route: '/projects/recall',
     links: ['s-python', 's-opencv', 's-mongodb', 'h-hp25'] },
   { id: 'p-offscript', group: 'projects', label: 'OffScript', sub: 'AI interview simulator',
     desc: 'Real-time AI interview simulator with dynamic question generation, live evaluation and session reports. Built by a team of 3 in 36 hours.',
@@ -57,7 +57,7 @@ export const NODES: UNode[] = [
     tags: ['Python', 'TensorFlow', 'Librosa', 'FastAPI'], route: '/projects/sona-ai',
     links: ['s-python', 's-tensorflow', 's-fastapi'] },
   { id: 'p-cuda', group: 'projects', label: 'CUDA Flash Attention', sub: 'Forward & backward in raw CUDA',
-    desc: 'Flash Attention forward and backward passes from scratch in CUDA C++. 22.9× softmax speedup and 86× less HBM traffic at seq_len=4096, gradients verified to <4e-7.',
+    desc: 'Flash Attention forward and backward passes from scratch in CUDA C++. 22.9× softmax speedup, no N×N matrix ever stored, gradients verified to <4e-7.',
     tags: ['CUDA', 'C++', 'PyTorch'], route: '/projects/cuda-flash-attention',
     links: ['s-cuda', 's-cpp', 's-pytorch', 'w-flash'] },
 

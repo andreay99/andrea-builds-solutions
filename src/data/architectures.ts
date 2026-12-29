@@ -4,13 +4,13 @@ import type { ArchSpec } from '@/components/ArchDiagram';
 
 export const RECALL: ArchSpec = {
   title: 'How a face becomes a name',
-  caption: 'A webcam frame is reduced to a 128-number embedding, matched against the people you have enrolled, and the match becomes a sentence spoken back to you. Inference stays under 200 ms on a Raspberry Pi.',
+  caption: 'A webcam frame is reduced to a 128-number embedding, compared with the people you have enrolled, and the closest one under a distance of 0.45 becomes a sentence spoken back to you. Inference stays under 200 ms on a Raspberry Pi.',
   w: 760, h: 345,
   nodes: [
     { id: 'cam', x: 60, y: 60, label: 'Webcam', sub: 'live video', kind: 'ext' },
-    { id: 'detect', x: 205, y: 60, label: 'Find the face', sub: 'OpenCV' },
-    { id: 'embed', x: 350, y: 60, label: 'Embedding', sub: 'DeepFace, 128-d' },
-    { id: 'match', x: 495, y: 60, label: 'Match', sub: 'cosine + threshold' },
+    { id: 'detect', x: 205, y: 60, label: 'Find the face', sub: 'HOG detector' },
+    { id: 'embed', x: 350, y: 60, label: 'Embedding', sub: 'face_recognition' },
+    { id: 'match', x: 495, y: 60, label: 'Match', sub: 'distance < 0.45' },
     { id: 'who', x: 640, y: 60, label: 'Who & where', sub: 'name, notes' },
     { id: 'db', x: 495, y: 175, label: 'Enrolled faces', sub: 'MongoDB', kind: 'data' },
     { id: 'grok', x: 640, y: 175, label: 'Memory prompt', sub: 'Grok (xAI)', kind: 'ext' },
